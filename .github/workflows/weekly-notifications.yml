@@ -2,10 +2,12 @@ name: Weekly field visits
 
 on:
   schedule:
-    # Keep Monday 08:00 Asia/Seoul, with off-hour retries until the noon cutoff.
-    - cron: '0 23 * * 0'
-    - cron: '7,22,37,52 23 * * 0'
-    - cron: '7,22,37,52 0-2 * * 1'
+    # Backup clock only since 2026-12-01: the primary Monday 08:00 Asia/Seoul call now comes from an
+    # Apps Script time trigger. GitHub schedules drifted past the noon cutoff on busy top-of-the-hour
+    # slots, so these minutes stay off the hour. The server keeps the 08:00-12:00 window and dedupes.
+    - cron: '23 23 * * 0'
+    - cron: '38,53 23 * * 0'
+    - cron: '8,23,38,53 0-2 * * 1'
   workflow_dispatch:
     inputs:
       mode:
